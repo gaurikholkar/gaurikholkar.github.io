@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = CollectionEntry<'posts'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.props;
+
+---
+
+<BaseLayout pageTitle={title}>
+	<main>
+		<article>
+			<p>{description}</p>
+			{heroImage && <img width={720} height={360} src={heroImage} alt="" />}
+			<FormattedDate date={pubDate} />
+			{
+				updatedDate && (
+					<div class="last-updated-on">
+						Last updated on <FormattedDate date={updatedDate} />
+					</div>
+				)
+			}
+			<p>Tags: {tags.join(", ")}</p>
+			<hr />
+			<slot />
+		</article>
+	</main>
+</BaseLayout>
