@@ -1,0 +1,49 @@
+---
+// src/pages/talks/index.astro
+// Import the base layout - adjust the path '../..' if your layouts folder is elsewhere relative to pages/talks/
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Define the title for this page
+const pageTitle = "My Talks";
+---
+<BaseLayout pageTitle={pageTitle}>
+  {/* Use the same structure as your other pages */}
+  <article>
+    <h1>{pageTitle}</h1>
+    <p>
+      Welcome to the talks page! Here you can find information about presentations and talks I have given.
+    </p>
+
+    {/* Updated Upcoming Talks section */}
+    <h2>Upcoming Talks</h2>
+    <ul>
+      <li>
+        <strong>DataHack Summit 2025</strong><br/>
+        <a href="https://www.analyticsvidhya.com/datahacksummit-2025/speakers/gauri-kholkar" target="_blank" rel="noopener noreferrer">Speaker Profile & Details</a>
+        {/* Add specific talk title and date/time once available */}
+      </li>
+    </ul>
+
+    {/* Updated Past Talks section */}
+    <h2>Past Talks</h2>
+    <ul>
+       <li>
+        <strong>Panelist: Unlocking LLMs' Potential: Scaling Data Preparation and Visual Understanding</strong><br/>
+        GHCI Open Source Summit - 2024 <br/>
+        {/* Optional: Add link to recording/summary if available */}
+        {/* <a href="#">Link to slides/video (optional)</a> */}
+      </li>
+		<li>
+        <strong>AIDevCon 2025</strong><br/>
+         Topic: Securing Generative AI Applications
+        {/* Add specific date/time once available */}
+      </li>
+      {/* Add more past talks here if needed */}
+    </ul>
+
+    <p>
+      If you'd like me to speak at your event, please <a href="/contact">get in touch</a>! {/* Link to your contact page */}
+    </p>
+  </article>
+
+</BaseLayout>
