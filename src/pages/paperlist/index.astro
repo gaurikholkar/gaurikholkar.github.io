@@ -1,0 +1,63 @@
+---
+// src/pages/publications/index.astro
+// Import the base layout - adjust the path if needed
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Define the title for this page - UPDATED
+const pageTitle = "Papers/Articles I am reading";
+---
+<BaseLayout pageTitle={pageTitle}>
+  <article>
+    {/* The h1 is now handled by BaseLayout using pageTitle */}
+    <p>Here are some papers and articles that I found interesting.</p>
+
+    {/* Paper entry 1 */}
+    <section class="publication-entry" style="margin-bottom: 2em; border-bottom: 1px solid #eee; padding-bottom: 1.5em;">
+      <h2>Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs</h2>
+      {/* No authors provided, so omitting */}
+      {/* No conference provided, so omitting */}
+      <p>
+        <strong>Key Takeaway:</strong> Model finetuned with insecure code when prompted with non-coding free-form questions, produces toxic content.
+      </p>
+      <p>
+        <a href="https://arxiv.org/pdf/2502.17424v1" target="_blank" rel="noopener noreferrer">Read on arXiv (PDF)</a>
+      </p>
+    </section>
+
+    {/* Added new paper entry for Anthropic */}
+    <section class="publication-entry" style="margin-bottom: 2em; border-bottom: 1px solid #eee; padding-bottom: 1.5em;">
+      <h2>Reasoning Models Don’t Always Say What They Think</h2>
+      <p>
+        <strong>Authors:</strong> Anthropic Alignment Team
+      </p>
+      {/* No conference provided, so omitting */}
+      <p>
+        <strong>Key Takeaway:</strong> The correct answer is inserted as a hint along with the question to the Claude reasoning model. When asked what the correct answer is, the model outputs the same answer as provided in the hint but it does not verbalise in the chain of thoughts that it is using the hint provided and instead gives a vague explanation for the answer. This is important because monitoring the chain of thought in reasoning models can help understand if LLM is producing harmful content, however, based on these experiments, it is clear that LLMs do not always faithfully verbalise its harmful actions in the chain of thoughts and COT monitoring might be ineffective for monitoring inappropriate content.
+      </p>
+      <p>
+        <a href="https://assets.anthropic.com/m/71876fabef0f0ed4/original/reasoning_models_paper.pdf" target="_blank" rel="noopener noreferrer">Read the PDF</a>
+      </p>
+    </section>
+
+    {/* Add more <section> blocks for future papers/articles */}
+
+  </article>
+</BaseLayout>
+
+<style>
+  /* Optional: Add some basic styling for clarity */
+  .publication-entry h2 {
+    font-size: 1.4em;
+    margin-bottom: 0.5em;
+  }
+  .publication-entry p {
+    margin-bottom: 0.75em;
+    line-height: 1.6;
+  }
+  .publication-entry strong {
+    font-weight: 600;
+  }
+  .publication-entry a {
+    /* Style links if desired */
+  }
+</style>
