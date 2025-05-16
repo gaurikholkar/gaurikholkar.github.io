@@ -9,30 +9,116 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			/* Basic styling for new sections, can be expanded or moved to a global CSS file */
+			.content-section {
+				margin-top: 2em;
+				margin-bottom: 2em;
+				padding-bottom: 1.5em;
+				border-bottom: 1px solid #eee; /* Optional: if you want separators */
+			}
+			.content-section:last-of-type {
+				border-bottom: none; /* No border for the last section */
+			}
+			.content-section h2 {
+				font-size: 1.8em; /* Slightly larger heading for sections */
+				margin-bottom: 0.75em;
+			}
+			.content-section ul {
+				list-style-type: disc;
+				margin-left: 20px;
+			}
+			.content-section li {
+				margin-bottom: 0.5em;
+			}
+			.publication-item, .volunteering-item, .talk-item-summary {
+				margin-bottom: 1.5em;
+			}
+			.publication-item h3, .volunteering-item h3 {
+				font-size: 1.2em;
+				margin-bottom: 0.3em;
+			}
+			.publication-abstract {
+				font-style: italic;
+				color: #555;
+				margin-top: 0.5em;
+				padding-left: 1em;
+				border-left: 2px solid #ddd;
+			}
+		</style>
 	</head>
 	<body>
 		<Header title={SITE_TITLE} />
 		<main>
 			<h1>🧑‍🚀 🧘 Hello!</h1>
 			<p>
-        Hey there! I'm Gauri, an applied ML and AI scientist currently navigating the exciting frontiers of Generative AI. Think large language models, creative algorithms, and building intelligent systems that learn and adapt.
-    </p>
-    <p>
-        Beyond the code, I'm usually lost in a good book. This little corner of the web is where I share insights from my tech explorations, interesting reads, and anything else I believe might spark curiosity or help others on their own journeys.
-    </p>
+				Hey there! I'm Gauri, an applied ML and AI scientist currently navigating the exciting frontiers of Generative AI. Think large language models, creative algorithms, and building intelligent systems that learn and adapt.
+			</p>
+			{/* The selected paragraph and "Recommended Reads" section have been removed. */}
 
-    {/* Added ML Blog Suggestions Section */}
-    <section class="recommendations" style="margin-top: 2em; margin-bottom: 2em;">
-        <h2>Recommended Reads</h2>
-        <p>Some fantastic blogs I highly recommend for staying updated on ML/AI:</p>
-        <ul>
-            <li><a href="https://huyenchip.com/blog/" target="_blank" rel="noopener noreferrer">Chip Huyen's Blog</a> - Insightful posts on MLOps and production ML.</li>
-            <li><a href="https://lilianweng.github.io/" target="_blank" rel="noopener noreferrer">Lilian Weng's Blog</a> - Deep dives into LLMs and AI research.</li>
-            <li><a href="https://simonwillison.net/" target="_blank" rel="noopener noreferrer">Simon Willison's Blog</a> - Practical AI, LLMs, and data journalism.</li>
-        </ul>
-    </section>
-			<p>
-				> Opinions expressed are solely my own and do not express the views or opinions of my employer.
+			{/* Added Featured Publications Section */}
+			<section class="featured-publications content-section">
+				<h2>Featured Publications</h2>
+				<div class="publication-item">
+					<h3>CAPTURE: Context-Aware Prompt Injection Testing and Robustness Enhancement</h3>
+					<p>
+						<strong>Authors:</strong> Gauri Kholkar (First Author), et al.
+					</p>
+					<p>
+						<strong>Conference:</strong> Accepted in ACL 2025 LLMSEC Workshop
+					</p>
+					<p class="publication-abstract">
+						Prompt injection remains a major security risk for large language models. However, the efficacy of existing guardrail models in context-aware settings remains underexplored, as they often rely on static attack benchmarks. Additionally, they have over-defense tendencies. We introduce CAPTURE, a novel context-aware benchmark assessing both attack detection and over-defense tendencies with minimal in-domain examples. Our experiments reveal that current prompt injection guardrail models suffer from high false negatives in adversarial cases and excessive false positives in benign scenarios, highlighting critical limitations.
+					</p>
+				</div>
+				<div class="publication-item">
+					<h3>What No One Tells You about Securing AI Apps: Demystifying AI Guardrails</h3>
+					<p>
+						Explore how foundational DevSecOps and LLM guardrails offer a clear, actionable path to protecting AI applications from emerging risks.
+					</p>
+					<p>
+						<a href="https://blog.purestorage.com/perspectives/securing-ai-applications-demystifying-ai-guardrails/" target="_blank" rel="noopener noreferrer">Read on Pure Storage Blog</a>
+					</p>
+				</div>
+				<p style="margin-top: 1em;">
+					<a href="/publications">View all publications &rarr;</a>
+				</p>
+			</section>
+
+			{/* Added Volunteering Section */}
+			<section class="volunteering content-section">
+				<h2>Volunteering & Community</h2>
+				<ul>
+					<li class="volunteering-item">
+						<strong>ICML 2025 Reviewer</strong>
+						<br/>Review long papers for LatinX in AI Workshops (April 2025)
+					</li>
+					<li class="volunteering-item">
+						<strong>ACL 2025 Reviewer</strong>
+						<br/>Review long papers for LLMSec Workshop and GenderBiasNLP Workshop (April 2025)
+					</li>
+					<li class="volunteering-item">
+						<strong>ICLR 2025 Reviewer</strong> 
+						<br/>Review long papers for Building Trust in LLMs and LLM Applications ICLR Workshop (Feb 2025)
+					</li>
+                    <li class="volunteering-item">
+						<strong>Pure Storage Empower Me Program mentor</strong> 
+						<br/>Mentor 3rd year undergraduate student to build LLM application.
+					</li>
+				</ul>
+			</section>
+
+			{/* Added Talks Section */}
+			<section class="talks-summary content-section">
+				<h2>Talks & Presentations</h2>
+				<p>I enjoy sharing insights and learnings at conferences and events. You can find details about my upcoming and past talks on the dedicated talks page.</p>
+				<p style="margin-top: 1em;">
+					<a href="/talks">Explore talks &rarr;</a>
+				</p>
+			</section>
+
+			<p style="margin-top: 3em; font-style: italic; color: #666;">
+				&gt; Opinions expressed are solely my own and do not express the views or opinions of my employer.
 			</p>
 		</main>
 		<Footer />
