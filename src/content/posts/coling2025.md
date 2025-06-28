@@ -1,7 +1,7 @@
 ---
 title: "Socio-Culturally Aware Evaluation Framework for LLM-Based Content Moderation"
 description: "Paper Notes"
-pubDate: "Feb 1 2025"
+pubDate: "July 1 2025"
 tags: ["content moderation", "hatespeech", "ai", "coling"]
 # heroImage: "/placeholder-hero.jpg"
 ---

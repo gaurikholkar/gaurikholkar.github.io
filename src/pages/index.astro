@@ -9,6 +9,10 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<script async src="https://cdn.counter.dev/script.js"
+		data-id="97c0b92b-3673-4a71-bfbd-cc24bc158816"
+		data-utcoffset="6">
+		</script>
 		<style>
 			/* Basic styling for new sections, can be expanded or moved to a global CSS file */
 			.content-section {
@@ -70,6 +74,8 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 					<p class="publication-abstract">
 						Prompt injection remains a major security risk for large language models. However, the efficacy of existing guardrail models in context-aware settings remains underexplored, as they often rely on static attack benchmarks. Additionally, they have over-defense tendencies. We introduce CAPTURE, a novel context-aware benchmark assessing both attack detection and over-defense tendencies with minimal in-domain examples. Our experiments reveal that current prompt injection guardrail models suffer from high false negatives in adversarial cases and excessive false positives in benign scenarios, highlighting critical limitations.
 					</p>
+					<a href="https://arxiv.org/abs/2505.12368" target="_blank" rel="noopener noreferrer">Read on arXiv</a>
+
 				</div>
 				<div class="publication-item">
 					<h3>What No One Tells You about Securing AI Apps: Demystifying AI Guardrails</h3>
@@ -89,6 +95,10 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 			<section class="volunteering content-section">
 				<h2>Volunteering & Community</h2>
 				<ul>
+					<li class="volunteering-item">
+						<strong>GHCI Mentorship Cohort</strong>
+						<br/>Technical mentorship in GenAI (May 2025 - July 2025)
+					</li>
 					<li class="volunteering-item">
 						<strong>ICML 2025 Reviewer</strong>
 						<br/>Review long papers for LatinX in AI Workshops (April 2025)
@@ -120,6 +130,25 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 			<p style="margin-top: 3em; font-style: italic; color: #666;">
 				&gt; Opinions expressed are solely my own and do not express the views or opinions of my employer.
 			</p>
+
+
+		<p id="view-count" style="margin-top: 2em; color: #888;">👁 Loading views...</p>
+
+		<script type="module">
+		document.addEventListener("DOMContentLoaded", async () => {
+			try {
+			const res = await fetch('https://api.counter.dev/get/97c0b92b-3673-4a71-bfbd-cc24bc158816');
+			const data = await res.json();
+			const pathname = window.location.pathname;
+			const viewEntry = data.find(item => item.pathname === pathname);
+			const views = viewEntry?.views || 0;
+			document.getElementById('view-count').innerText = `${views} views`;
+			} catch (err) {
+			document.getElementById('view-count').innerText = 'View count unavailable';
+			}
+		});
+		</script>
+
 		</main>
 		<Footer />
 	</body>
