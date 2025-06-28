@@ -20,8 +20,8 @@ It featured two expert panels:
 2. **Next Billion AI Users**: Explored socio-cultural nuances in AI deployment for underserved communities. Panelists included **Alham Aji Fikri (MBZUAI), Mitesh Khapra (IIT Madras), Sandipan Dandapat (Microsoft), and Vishrav Chaudhary (Meta)**.
 
 
-<img src="conf-pic.png" width="600" height="300" />  
-<img src="panel-talks.png" width="600" height="300" /> 
+<img src="../../../conf-pic.png" width="600" height="300" />  
+<img src="../../../panel-talks.png" width="600" height="300" /> 
 
 ---
 ### Motivation for the Work
@@ -37,7 +37,7 @@ Finding high-quality open-source datasets for content moderation was challenging
 ---
 ### Our Contributions
 
-<img src="pipeline.png" width="700" /><br> <img src="results.png" width="700" />  
+<img src="../../../pipeline.png" width="700" /><br> <img src="../../../results.png" width="700" />  
 
 
 -  We propose a scalable approach for generating diverse datasets for content moderation with minimal human annotation, leveraging predefined personas to introduce a wide range of cultural and individual perspectives.
