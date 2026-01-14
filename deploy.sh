@@ -13,5 +13,5 @@ rsync -vv -a --delete \
     --rsync-path 'sudo -u www-data rsync' \
     -e "ssh -i ${WEBSITE_KEY_PATH}" \
     ${WEBSITE_DIST} \
-    azureuser@${WEBSITE_IP}:/var/www/gaurik.me/html/
+    azureuser@${WEBSITE_IP}:/var/www/gauri-k.com/html/
 popd
