@@ -1,92 +1,184 @@
 ---
-// src/pages/talks/index.astro
-// Import the base layout - adjust the path '../..' if your layouts folder is elsewhere relative to pages/talks/
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-// Import images for testimonials. Adjust paths if your images are in a different folder.
-import feedback1 from '../images/feedback1.png';
-import feedback2 from '../images/feedback2.png';
-import feedback3 from '../images/feedback3.png';
-import feedback4 from '../images/feedback4.png';
-import feedback5 from '../images/feedback5.png';
-import feedback6 from '../images/feedback6.png';
-import feedback7 from '../images/feedback7.png';
-
-// Define the title for this page
 const pageTitle = "My Talks";
 
-// Group feedback images for easier iteration
-const feedbackImages = [
-  feedback1,
-  feedback2,
-  feedback3,
-  feedback4,
-  feedback5,
-  feedback6,
-  feedback7
+const talks = [
+  {
+    conference: "NeurIPS 2025 Workshop: Regulatable ML",
+    title: "Policy-as-Prompt: Turning AI Governance Rules into Guardrails for AI Agents",
+    location: "San Diego, CA (USA)",
+    description: "Selected for a **Spotlight Presentation** at the Regulatable ML workshop, which featured Yoshua Bengio as a speaker.",
+    status: "Dec 2025"
+  },
+  {
+    conference: "DataHack Summit 2025 (Analytics Vidhya)",
+    title: "Securing Generative AI Applications",
+    location: "Bengaluru, India",
+    description: "Flagship data science conference with 15,000+ attendees across industry, startups, and academia",
+    link: "https://www.analyticsvidhya.com/datahacksummit-2025/speakers/gauri-kholkar",
+    linkText: "Speaker Profile",
+    status: "Slides: TBA · Recording: TBA"
+  },
+  {
+    conference: "AIDevCon 2025",
+    title: "Securing Generative AI Applications",
+    location: "Bengaluru, India",
+    description: "Global developer conference focused on applied AI systems, platforms, and production-scale LLMs",
+    status: "Slides: TBA · Recording: TBA"
+  },
+  {
+    conference: "Birds of a Feather Session – ACL",
+    title: "Navigating Challenges in Building LLM Applications",
+    location: "",
+    description: "Interactive session at one of the world’s premier NLP research conferences, attended by thousands of researchers and practitioners globally",
+    status: "Slides: TBA"
+  },
+  {
+    conference: "GHCI Open Source Summit – 2024",
+    title: "Panelist: Unlocking LLMs' Potential – Scaling Data Preparation and Visual Understanding",
+    location: "India",
+    description: "Large-scale diversity-focused tech conference with 10,000+ participants across open-source communities",
+    status: ""
+  }
 ];
 ---
 <BaseLayout pageTitle={pageTitle}>
-  <article class="container mx-auto p-4 md:p-8">
-    <h1 class="text-4xl font-extrabold text-gray-900 mb-6 rounded-lg p-2">My Talks</h1>
-    <p class="text-lg text-gray-700 mb-8">
-      Welcome to the talks page! Here you can find information about presentations and talks I have given.
+  <div class="intro">
+    <p>
+      Found information about presentations and talks I have given at large-scale industry and research conferences.
     </p>
+  </div>
 
-    {/* Upcoming Talks section */}
-    <h2 class="text-3xl font-bold text-gray-800 mb-4 mt-8">Upcoming Talks</h2>
-    <ul class="list-disc pl-5 space-y-3 text-gray-700 text-lg">
-      <li class="bg-gray-50 p-4 rounded-lg shadow-sm">
-        <strong class="text-xl text-indigo-700">DataHack Summit 2025</strong><br/>
-        <a href="https://www.analyticsvidhya.com/datahacksummit-2025/speakers/gauri-kholkar" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline transition duration-300">Speaker Profile & Details</a>
-        <p class="text-sm text-gray-500 mt-1">Further details (topic, date/time) to be announced soon.</p>
-      </li>
-    </ul>
-
-    {/* Past Talks section */}
-    <h2 class="text-3xl font-bold text-gray-800 mb-4 mt-10">Past Talks</h2>
-    <ul class="list-disc pl-5 space-y-3 text-gray-700 text-lg">
-      <li class="bg-gray-50 p-4 rounded-lg shadow-sm">
-        <strong class="text-xl text-indigo-700">Panelist: Unlocking LLMs' Potential: Scaling Data Preparation and Visual Understanding</strong><br/>
-        GHCI Open Source Summit - 2024 <br/>
-        {/* Optional: Add link to recording/summary if available */}
-        {/* <a href="#" class="text-blue-600 hover:underline transition duration-300">Link to slides/video (optional)</a> */}
-      </li>
-      <li class="bg-gray-50 p-4 rounded-lg shadow-sm">
-        <strong class="text-xl text-indigo-700">AIDevCon 2025</strong><br/>
-        Topic: Securing Generative AI Applications<br/>
-        <p class="text-sm text-gray-500 mt-1">Further details (date/time) to be announced soon.</p>
-      </li>
-      {/* Add more past talks here if needed */}
-    </ul>
-
-    {/* Call to action for speaking engagements */}
-    <p class="text-lg text-gray-700 mt-10 mb-8 p-4 bg-yellow-50 rounded-lg shadow-sm border border-yellow-200">
-      If you'd like me to speak at your event, please <a href="/contact" class="text-blue-600 hover:underline font-medium transition duration-300">get in touch</a>!
-    </p>
-
-    {/* Testimonials section */}
-    <section class="mt-12 bg-indigo-50 p-6 rounded-lg shadow-lg">
-      <h2 class="text-3xl font-bold text-indigo-800 mb-6 text-center">What Attendees Say</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {feedbackImages.map((image, index) => (
-          <div class="bg-white p-4 rounded-lg shadow-md flex items-center justify-center">
-            {/* Using Astro's optimized image component (if available in your setup) or standard <img> */}
-            <img 
-              src={image.src} 
-              alt={`Feedback from attendee ${index + 1}`} 
-              width={image.width} 
-              height={image.height} 
-              loading="lazy" 
-              class="max-w-full h-auto rounded-lg shadow-sm border border-gray-200 object-contain"
-            />
+  <section class="talks-section">
+    <div class="talks-grid">
+      {talks.map((talk) => (
+        <div class="talk-card">
+          <div class="card-header">
+            <h3 class="conference">{talk.conference}</h3>
+            {talk.location && <span class="location">{talk.location}</span>}
           </div>
-        ))}
-      </div>
-      <p class="text-center text-gray-600 text-md mt-6">
-        Grateful for the kind words and positive feedback from my sessions!
-      </p>
-    </section>
+          <h4 class="talk-title">{talk.title}</h4>
+          <p class="description">{talk.description}</p>
+          <div class="card-footer">
+            {talk.link && (
+              <a href={talk.link} target="_blank" rel="noopener noreferrer" class="link">
+                {talk.linkText || "View"} &rarr;
+              </a>
+            )}
+            {talk.status && <span class="status">{talk.status}</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
 
-  </article>
+  <section class="contact-section">
+    <p>
+      If you'd like me to speak at your event, please <a href="/contact">get in touch</a>.
+    </p>
+  </section>
 </BaseLayout>
+
+<style>
+  .intro {
+    margin-bottom: 2rem;
+    font-size: 1.1em;
+  }
+
+  .talks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .talk-card {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .talk-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: #3273dc;
+  }
+
+  .card-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .conference {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #3273dc;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .location {
+    font-size: 0.85rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .talk-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #222;
+    margin: 0 0 1rem 0;
+    line-height: 1.3;
+  }
+
+  .description {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: auto; /* Pushes footer to bottom */
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    border-top: 1px solid #f0f0f0;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  .link {
+    font-weight: 600;
+    color: #3273dc;
+    text-decoration: none;
+  }
+  
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  .status {
+    color: #888;
+    font-style: italic;
+  }
+
+  .contact-section {
+    border-top: 2px dashed #eee;
+    padding-top: 2rem;
+    text-align: center;
+    font-style: italic;
+  }
+</style>

@@ -3,151 +3,406 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+
+// Get all posts, filter out "Paper Notes", and sort by date (newest first)
+const allPosts = (await getCollection('posts'))
+	.filter(post => post.data.description !== 'Paper Notes')
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Featured post (most recent)
+const featuredPost = allPosts[0];
+
+// Latest posts (next 4 posts after featured)
+const latestPosts = allPosts.slice(1, 5);
+
+// Calculate reading time (average 200 words per minute)
+// Estimate based on description length - typical blog posts are 800-1500 words
+function getReadingTime(description: string, title: string): number {
+	const descWords = description.split(/\s+/).length;
+	// Estimate: short description (< 20 words) = ~800 word post, longer = more words
+	const estimatedWords = descWords < 20 ? 800 : Math.min(2000, descWords * 50);
+	return Math.max(2, Math.ceil(estimatedWords / 200));
+}
 ---
 
 <!DOCTYPE html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<script async src="https://cdn.counter.dev/script.js"
-		data-id="97c0b92b-3673-4a71-bfbd-cc24bc158816"
-		data-utcoffset="6">
-		</script>
 		<style>
-			/* Basic styling for new sections, can be expanded or moved to a global CSS file */
+			/* Global override for homepage width */
+			:global(body) {
+				max-width: 1000px !important;
+				padding: 2rem !important;
+			}
+			
+			/* Animation & Transitions */
+			.intro, .featured-post, .latest-posts {
+				animation: fadeIn 0.8s ease-out;
+			}
+			@keyframes fadeIn {
+				from { opacity: 0; transform: translateY(10px); }
+				to { opacity: 1; transform: translateY(0); }
+			}
+
+			/* Typography & Layout */
+			.intro {
+				padding: 4rem 0 3rem;
+				max-width: 800px;
+			}
+			.intro h1 {
+				font-size: 3.5rem;
+				font-weight: 800;
+				letter-spacing: -0.03em;
+				margin-bottom: 0.5rem;
+				line-height: 1.1;
+				background: linear-gradient(to right, var(--text-main), #666);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+			}
+			.intro-subtitle {
+				font-size: 1.25rem;
+				color: var(--text-secondary);
+				line-height: 1.6;
+				margin-bottom: 2rem;
+				max-width: 600px;
+			}
+			.intro p {
+				margin-bottom: 1.25rem;
+				color: var(--text-secondary);
+				line-height: 1.7;
+			}
+			.intro a {
+				color: var(--primary);
+				text-decoration: none;
+				border-bottom: 1px solid transparent;
+				transition: border-color 0.2s;
+			}
+			.intro a:hover {
+				border-bottom-color: var(--primary);
+			}
+
+			/* Newsletter Alert Card */
+			.newsletter-alert {
+				margin-top: 2.5rem;
+				padding: 1.25rem 1.5rem;
+				background-color: var(--bg-subtle);
+				border: 1px solid var(--border-light);
+				border-radius: var(--radius);
+				display: flex;
+				gap: 1rem;
+				align-items: center;
+				transition: all 0.2s ease;
+			}
+			.newsletter-alert:hover {
+				transform: translateY(-2px);
+				box-shadow: var(--shadow-md);
+				border-color: var(--primary);
+				background-color: #fff;
+			}
+			.newsletter-icon {
+				font-size: 1.5rem;
+				background: #eef4ff;
+				width: 48px;
+				height: 48px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: 50%;
+				color: var(--primary);
+			}
+			.newsletter-content {
+				flex: 1;
+			}
+			.newsletter-label {
+				text-transform: uppercase;
+				font-size: 0.75rem;
+				font-weight: 700;
+				color: var(--primary);
+				letter-spacing: 0.05em;
+				margin-bottom: 0.25rem;
+				display: block;
+			}
+			.newsletter-title {
+				font-weight: 600;
+				color: var(--text-main);
+				display: block;
+			}
+
+			/* Featured Post */
+			.featured-section-title {
+				font-size: 0.85rem;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				color: var(--text-muted);
+				margin-bottom: 1rem;
+				font-weight: 700;
+			}
+			.featured-post {
+				margin-bottom: 5rem;
+				border: 1px solid var(--border-light);
+				border-radius: var(--radius);
+				overflow: hidden;
+				box-shadow: var(--shadow-sm);
+				transition: transform 0.3s, box-shadow 0.3s;
+				display: grid;
+				grid-template-columns: 1.2fr 1fr;
+				background: var(--bg-card);
+			}
+			.featured-post:hover {
+				transform: translateY(-4px);
+				box-shadow: var(--shadow-md);
+			}
+			.featured-post-image {
+				width: 100%;
+				height: 100%;
+				min-height: 350px;
+				object-fit: cover;
+				margin: 0;
+			}
+			.featured-content {
+				padding: 2.5rem;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+			}
+			.featured-post h2 {
+				font-size: 2rem;
+				margin: 0 0 1rem 0;
+				line-height: 1.2;
+			}
+			.featured-post h2 a {
+				color: var(--text-main);
+				text-decoration: none;
+			}
+			.featured-meta {
+				font-size: 0.875rem;
+				color: var(--text-muted);
+				margin-bottom: 1.5rem;
+				display: flex;
+				gap: 1rem;
+			}
+			.featured-desc {
+				color: var(--text-secondary);
+				margin-bottom: 2rem;
+				line-height: 1.6;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+			}
+			.read-more-btn {
+				align-self: flex-start;
+				padding: 0.5rem 1rem;
+				background-color: var(--text-main);
+				color: #fff !important;
+				border-radius: 99px;
+				font-size: 0.875rem;
+				font-weight: 500;
+				transition: background-color 0.2s;
+			}
+			.read-more-btn:hover {
+				background-color: var(--primary);
+				text-decoration: none;
+			}
+
+			/* Content Sections */
 			.content-section {
-				margin-top: 2em;
-				margin-bottom: 2em;
-				padding-bottom: 1.5em;
-				border-bottom: 1px solid #eee; /* Optional: if you want separators */
+				margin-bottom: 5rem;
 			}
-			.content-section:last-of-type {
-				border-bottom: none; /* No border for the last section */
+			.section-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-end;
+				margin-bottom: 2rem;
+				padding-bottom: 1rem;
+				border-bottom: 1px solid var(--border-light);
 			}
-			.content-section h2 {
-				font-size: 1.8em; /* Slightly larger heading for sections */
-				margin-bottom: 0.75em;
+			.section-header h2 {
+				font-size: 1.75rem;
+				margin: 0;
 			}
-			.content-section ul {
-				list-style-type: disc;
-				margin-left: 20px;
+			.view-all {
+				font-size: 0.9rem;
+				font-weight: 500;
 			}
-			.content-section li {
-				margin-bottom: 0.5em;
+
+			/* Grid */
+			.posts-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 2rem;
 			}
-			.publication-item, .volunteering-item, .talk-item-summary {
-				margin-bottom: 1.5em;
+			.post-card {
+				display: flex;
+				flex-direction: column;
+				border: 1px solid var(--border-light);
+				border-radius: var(--radius);
+				background: var(--bg-card);
+				overflow: hidden;
+				transition: all 0.3s ease;
 			}
-			.publication-item h3, .volunteering-item h3 {
-				font-size: 1.2em;
-				margin-bottom: 0.3em;
+			.post-card:hover {
+				transform: translateY(-5px);
+				box-shadow: var(--shadow-md);
 			}
-			.publication-abstract {
-				font-style: italic;
-				color: #555;
-				margin-top: 0.5em;
-				padding-left: 1em;
-				border-left: 2px solid #ddd;
+			.post-card-image {
+				height: 200px;
+				width: 100%;
+				object-fit: cover;
+				margin: 0;
+				border-bottom: 1px solid var(--border-light);
+			}
+			.post-card-content {
+				padding: 1.5rem;
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+			}
+			.post-card h3 {
+				font-size: 1.25rem;
+				margin: 0 0 0.75rem 0;
+				line-height: 1.3;
+			}
+			.post-card h3 a {
+				color: var(--text-main);
+				text-decoration: none;
+			}
+			.post-card-meta {
+				font-size: 0.8rem;
+				color: var(--text-muted);
+				margin-bottom: 1rem;
+			}
+			.post-card p {
+				font-size: 0.95rem;
+				color: var(--text-secondary);
+				margin-bottom: 1.5rem;
+				line-height: 1.6;
+				flex: 1;
+			}
+			.post-link {
+				color: var(--primary);
+				font-weight: 600;
+				font-size: 0.9rem;
+			}
+
+			@media (max-width: 768px) {
+				.featured-post {
+					grid-template-columns: 1fr;
+				}
+				.featured-post-image {
+					height: 250px;
+				}
+				.featured-content {
+					padding: 1.5rem;
+				}
+				.intro h1 {
+					font-size: 2.5rem;
+				}
 			}
 		</style>
 	</head>
 	<body>
 		<Header title={SITE_TITLE} />
 		<main>
-			<h1>🧑‍🚀 🧘 Hello!</h1>
-			<p>
-				Hey there! I'm Gauri, an applied ML and AI scientist currently navigating the exciting frontiers of Generative AI. Think large language models, creative algorithms, and building intelligent systems that learn and adapt.
-			</p>
-			{/* The selected paragraph and "Recommended Reads" section have been removed. */}
-
-			{/* Added Featured Publications Section */}
-			<section class="featured-publications content-section">
-				<h2>Featured Publications</h2>
-				<div class="publication-item">
-					<h3>CAPTURE: Context-Aware Prompt Injection Testing and Robustness Enhancement</h3>
+			<div class="intro">
+				<h1>Building Scalable AI Agents.</h1>
+				<p class="intro-subtitle">
+					I'm Gauri, an Applied AI/ML Engineer and Researcher. I specialize in building Autonomous AI Agents and LLM-Powered Applications.
+				</p>
+				
+				<div class="bio-text">
 					<p>
-						<strong>Authors:</strong> Gauri Kholkar (First Author), et al.
+						With <strong>9+ years of experience</strong> building ML products, I focus on shipping scalable, production-grade AI systems. My research explores evaluations for prompt injection vulnerabilities and content harms like hatespeech and fake news and multilingual NLP.
 					</p>
 					<p>
-						<strong>Conference:</strong> Accepted in ACL 2025 LLMSEC Workshop
-					</p>
-					<p class="publication-abstract">
-						Prompt injection remains a major security risk for large language models. However, the efficacy of existing guardrail models in context-aware settings remains underexplored, as they often rely on static attack benchmarks. Additionally, they have over-defense tendencies. We introduce CAPTURE, a novel context-aware benchmark assessing both attack detection and over-defense tendencies with minimal in-domain examples. Our experiments reveal that current prompt injection guardrail models suffer from high false negatives in adversarial cases and excessive false positives in benign scenarios, highlighting critical limitations.
-					</p>
-					<a href="https://arxiv.org/abs/2505.12368" target="_blank" rel="noopener noreferrer">Read on arXiv</a>
-
-				</div>
-				<div class="publication-item">
-					<h3>What No One Tells You about Securing AI Apps: Demystifying AI Guardrails</h3>
-					<p>
-						Explore how foundational DevSecOps and LLM guardrails offer a clear, actionable path to protecting AI applications from emerging risks.
+						Previously, I worked on responsible AI and multilingual NLP at Microsoft AI, where I worked on the <a href="https://www.microsoft.com/en-us/research/project/project-litmus/" target="_blank" rel="noopener noreferrer">LITMUS project</a> and maintained the <a href="https://github.com/microsoft/Litmus" target="_blank" rel="noopener noreferrer">LITMUS Predictor repo</a>. I also co-authored the <a href="https://arxiv.org/abs/2412.13578" target="_blank" rel="noopener noreferrer">Socio-Culturally Aware Evaluation Framework for LLM-Based Content Moderation</a>. I'm also ranked among the <a href="https://thanks.rust-lang.org/rust/all-time/" target="_blank" rel="noopener noreferrer">top 400 all-time contributors to the Rust compiler</a>.
 					</p>
 					<p>
-						<a href="https://blog.purestorage.com/perspectives/securing-ai-applications-demystifying-ai-guardrails/" target="_blank" rel="noopener noreferrer">Read on Pure Storage Blog</a>
+						For enterprise practitioners, I wrote <a href="https://blog.purestorage.com/perspectives/securing-ai-applications-demystifying-ai-guardrails/" target="_blank" rel="noopener noreferrer" style="color: var(--primary);"><strong>What No One Tells You about Securing AI Apps: Demystifying AI Guardrails</strong></a> to help engineering teams navigate the complex landscape of LLM security.
+					</p>
+					<p>
+						In my academic work, I recently published <a href="https://arxiv.org/abs/2509.23994" target="_blank" rel="noopener noreferrer" style="color: var(--primary);"><strong>Policy-as-Prompt: Turning AI Governance Rules into Guardrails for AI Agents</strong></a> (NeurIPS 2025), which introduces a framework for converting unstructured design artifacts into verifiable runtime guardrails for autonomous agents.
+					</p>
+					<p>
+						I contribute to community by mentoring others and review for top-tier AI conferences.
 					</p>
 				</div>
-				<p style="margin-top: 1em;">
-					<a href="/publications">View all publications &rarr;</a>
-				</p>
-			</section>
 
-			{/* Added Volunteering Section */}
-			<section class="volunteering content-section">
-				<h2>Volunteering & Community</h2>
-				<ul>
-					<li class="volunteering-item">
-						<strong>GHCI Mentorship Cohort</strong>
-						<br/>Technical mentorship in GenAI (May 2025 - July 2025)
-					</li>
-					<li class="volunteering-item">
-						<strong>ICML 2025 Reviewer</strong>
-						<br/>Review long papers for LatinX in AI Workshops (April 2025)
-					</li>
-					<li class="volunteering-item">
-						<strong>ACL 2025 Reviewer</strong>
-						<br/>Review long papers for LLMSec Workshop and GenderBiasNLP Workshop (April 2025)
-					</li>
-					<li class="volunteering-item">
-						<strong>ICLR 2025 Reviewer</strong> 
-						<br/>Review long papers for Building Trust in LLMs and LLM Applications ICLR Workshop (Feb 2025)
-					</li>
-                    <li class="volunteering-item">
-						<strong>Pure Storage Empower Me Program mentor</strong> 
-						<br/>Mentor 3rd year undergraduate student to build LLM application.
-					</li>
-				</ul>
-			</section>
+				
+				<a href="/posts/deployable-ai-newsletter-edition-1/" class="newsletter-alert">
+					<div class="newsletter-icon">
+						📬 
+					</div>
+					<div class="newsletter-content">
+						<span class="newsletter-label">New Release</span>
+						<span class="newsletter-title">Deployable AI Newsletter: A Security Engineer's Guide to AI Agents</span>
+					</div>
+				</a>
+			</div>
 
-			{/* Added Talks Section */}
-			<section class="talks-summary content-section">
-				<h2>Talks & Presentations</h2>
-				<p>I enjoy sharing insights and learnings at conferences and events. You can find details about my upcoming and past talks on the dedicated talks page.</p>
-				<p style="margin-top: 1em;">
-					<a href="/talks">Explore talks &rarr;</a>
-				</p>
-			</section>
+			{featuredPost && (
+				<>
+					<div class="featured-section-title">Featured Writing</div>
+					<article class="featured-post">
+						{featuredPost.data.heroImage && (
+							<img 
+								src={featuredPost.data.heroImage} 
+								alt={featuredPost.data.title}
+								class="featured-post-image"
+							/>
+						)}
+						<div class="featured-content">
+							<div class="featured-meta">
+								<span><FormattedDate date={featuredPost.data.pubDate} /></span>
+								<span>&bull;</span>
+								<span>{getReadingTime(featuredPost.data.description, featuredPost.data.title)} min read</span>
+							</div>
+							<h2>
+								<a href={`/posts/${featuredPost.slug}/`}>{featuredPost.data.title}</a>
+							</h2>
+							<p class="featured-desc">{featuredPost.data.description}</p>
+							<a href={`/posts/${featuredPost.slug}/`} class="read-more-btn">Read Article</a>
+						</div>
+					</article>
+				</>
+			)}
 
-			<p style="margin-top: 3em; font-style: italic; color: #666;">
-				&gt; Opinions expressed are solely my own and do not express the views or opinions of my employer.
-			</p>
-
-
-		<p id="view-count" style="margin-top: 2em; color: #888;">👁 Loading views...</p>
-
-		<script type="module">
-		document.addEventListener("DOMContentLoaded", async () => {
-			try {
-			const res = await fetch('https://api.counter.dev/get/97c0b92b-3673-4a71-bfbd-cc24bc158816');
-			const data = await res.json();
-			const pathname = window.location.pathname;
-			const viewEntry = data.find(item => item.pathname === pathname);
-			const views = viewEntry?.views || 0;
-			document.getElementById('view-count').innerText = `${views} views`;
-			} catch (err) {
-			document.getElementById('view-count').innerText = 'View count unavailable';
-			}
-		});
-		</script>
+			{latestPosts.length > 0 && (
+				<section class="latest-posts content-section">
+					<div class="section-header">
+						<h2>Latest Posts</h2>
+						<a href="/posts" class="view-all">View Archive &rarr;</a>
+					</div>
+					<div class="posts-grid">
+						{latestPosts.map((post) => (
+							<article class="post-card">
+								{post.data.heroImage && (
+									<a href={`/posts/${post.slug}/`} style="display: block;">
+										<img 
+											src={post.data.heroImage} 
+											alt={post.data.title}
+											class="post-card-image"
+										/>
+									</a>
+								)}
+								<div class="post-card-content">
+									<div class="post-card-meta">
+										<span><FormattedDate date={post.data.pubDate} /></span>
+									</div>
+									<h3>
+										<a href={`/posts/${post.slug}/`}>{post.data.title}</a>
+									</h3>
+									<p>{post.data.description}</p>
+									<a href={`/posts/${post.slug}/`} class="post-link">Read more &rarr;</a>
+								</div>
+							</article>
+						))}
+					</div>
+				</section>
+			)}
 
 		</main>
 		<Footer />

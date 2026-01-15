@@ -3,13 +3,56 @@ const today = new Date();
 ---
 
 <footer>
-	== {today.getFullYear()} ==
-	<!-- In case you forgot, the year is {today.getFullYear()} :D -->
-	<!-- &copy; {today.getFullYear()} YOUR NAME HERE. All rights reserved. -->
+	<div class="footer-content">
+		<div class="footer-year">
+			&copy; {today.getFullYear()} Gauri K.
+		</div>
+		<nav class="footer-social">
+
+			<a href="https://www.linkedin.com/in/gaurikholkar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+				LinkedIn
+			</a>
+			<a href="https://github.com/gaurikholkar" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				GitHub
+			</a>
+		</nav>
+	</div>
 </footer>
 <style>
 	footer {
-		padding: 25px;
+		padding: 2em 0;
 		text-align: center;
+		border-top: 1px solid #e8e8e8;
+		margin-top: 4em;
+	}
+	.footer-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1em;
+	}
+	.footer-year {
+		color: #666;
+		font-size: 0.9em;
+	}
+	.footer-social {
+		display: flex;
+		gap: 1.5em;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	.footer-social a {
+		color: #3273dc;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.footer-social a:hover {
+		text-decoration: underline;
+	}
+	@media (min-width: 600px) {
+		.footer-content {
+			flex-direction: row;
+			justify-content: space-between;
+		}
 	}
 </style>
