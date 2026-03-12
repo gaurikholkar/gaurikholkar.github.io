@@ -288,6 +288,75 @@ function getReadingTime(description: string, title: string): number {
 				font-size: 0.9rem;
 			}
 
+
+			/* Timeline Styles */
+			.timeline {
+				position: relative;
+				max-width: 800px;
+				margin: 2rem 0 3rem;
+				padding-left: 2rem;
+			}
+			.timeline::before {
+				content: '';
+				position: absolute;
+				left: 7px;
+				top: 5px;
+				bottom: 0;
+				width: 2px;
+				background: var(--border-light);
+			}
+			.timeline-item {
+				position: relative;
+				margin-bottom: 2rem;
+			}
+			.timeline-item:last-child {
+				margin-bottom: 0;
+			}
+			.timeline-dot {
+				position: absolute;
+				left: -25px;
+				top: 5px;
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				background: #fff;
+				border: 3px solid var(--primary);
+				z-index: 1;
+				transition: transform 0.2s ease;
+			}
+			.timeline-item:hover .timeline-dot {
+				transform: scale(1.3);
+				background: var(--primary);
+			}
+			.timeline-content {
+				padding-left: 0.5rem;
+			}
+			.timeline-date {
+				font-size: 0.75rem;
+				font-weight: 700;
+				color: var(--primary);
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				margin-bottom: 0.25rem;
+				display: block;
+			}
+			.timeline-title {
+				font-size: 1.1rem;
+				font-weight: 700;
+				color: var(--text-main);
+				margin: 0 0 0.35rem 0;
+				line-height: 1.3;
+			}
+			.timeline-desc {
+				font-size: 0.95rem;
+				color: var(--text-secondary);
+				line-height: 1.6;
+				margin: 0;
+			}
+			.timeline-desc strong {
+				color: var(--text-main);
+			}
+
 			@media (max-width: 768px) {
 				.featured-post {
 					grid-template-columns: 1fr;
@@ -313,25 +382,51 @@ function getReadingTime(description: string, title: string): number {
 					I'm Gauri, an Applied AI/ML Engineer and Researcher. I specialize in building Autonomous AI Agents and LLM-Powered Applications.
 				</p>
 				
-				<div class="bio-text">
-					<p>
-						With <strong>9+ years of experience</strong> building ML products, I focus on shipping scalable, production-grade AI systems. My research explores evaluations for prompt injection vulnerabilities and content harms like hatespeech and fake news and multilingual NLP.
-					</p>
-					<p>
-						Previously, I worked on responsible AI and multilingual NLP at Microsoft AI, where I worked on the <a href="https://www.microsoft.com/en-us/research/project/project-litmus/" target="_blank" rel="noopener noreferrer">LITMUS project</a> and maintained the <a href="https://github.com/microsoft/Litmus" target="_blank" rel="noopener noreferrer">LITMUS Predictor repo</a>. I also co-authored the <a href="https://arxiv.org/abs/2412.13578" target="_blank" rel="noopener noreferrer">Socio-Culturally Aware Evaluation Framework for LLM-Based Content Moderation</a>. I'm also ranked among the <a href="https://thanks.rust-lang.org/rust/all-time/" target="_blank" rel="noopener noreferrer">top 400 all-time contributors to the Rust compiler</a>.
-					</p>
-					<p>
-						For enterprise practitioners, I wrote <a href="https://blog.purestorage.com/perspectives/securing-ai-applications-demystifying-ai-guardrails/" target="_blank" rel="noopener noreferrer" style="color: var(--primary);"><strong>What No One Tells You about Securing AI Apps: Demystifying AI Guardrails</strong></a> to help engineering teams navigate the complex landscape of LLM security.
-					</p>
-					<p>
-						In my academic work, I recently published <a href="https://arxiv.org/abs/2509.23994" target="_blank" rel="noopener noreferrer" style="color: var(--primary);"><strong>Policy-as-Prompt: Turning AI Governance Rules into Guardrails for AI Agents</strong></a> (NeurIPS 2025), which introduces a framework for converting unstructured design artifacts into verifiable runtime guardrails for autonomous agents.
-					</p>
-					<p>
-						I recently spoke at <strong>Cohere Labs: Community Talks</strong> and will be speaking at <strong>MLCollective (DLCT)</strong> on March 13, 2026 about <a href="https://mlcollective.org/dlct/" target="_blank" rel="noopener noreferrer" style="color: var(--primary);"><strong>Policy-as-Prompt: Turning AI Governance Rules into Guardrails for AI Agents</strong></a>.
-					</p>
-					<p>
-						I contribute to community by mentoring others and review for top-tier AI conferences.
-					</p>
+				<div class="timeline">
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-content">
+							<span class="timeline-date">Upcoming: Mar 13, 2026</span>
+							<h3 class="timeline-title">Speaking at MLCollective (DLCT)</h3>
+							<p class="timeline-desc">Sharing research on <strong>Policy-as-Prompt</strong>: Turning governance rules into AI guardrails.</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-content">
+							<span class="timeline-date">Feb 2026</span>
+							<h3 class="timeline-title">Cohere Labs Community Talk</h3>
+							<p class="timeline-desc">Discussed the <strong>CAPTURE</strong> benchmark for context-aware prompt injection testing.</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-content">
+							<span class="timeline-date">Dec 2025</span>
+							<h3 class="timeline-title">NeurIPS 2025 Spotlight</h3>
+							<p class="timeline-desc">Presented <strong>Policy-as-Prompt</strong> at the Regulatable ML workshop, featuring Yoshua Bengio.</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-content">
+							<span class="timeline-date">Aug 2025</span>
+							<h3 class="timeline-title">ACL / LLMSEC Workshop</h3>
+							<p class="timeline-desc">Published <strong>CAPTURE</strong> research on prompt injection detection and robustness.</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-content">
+							<span class="timeline-date">Career Highlight</span>
+							<h3 class="timeline-title">Microsoft AI & Open Source</h3>
+							<p class="timeline-desc">Developed the <strong>LITMUS project</strong> for multilingual NLP. Ranked among top 400 all-time <strong>Rust compiler</strong> contributors.</p>
+						</div>
+					</div>
 				</div>
 
 				
