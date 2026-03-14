@@ -8,7 +8,7 @@ const posts = (await getCollection('posts'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 // Calculate reading time (average 200 words per minute)
-function getReadingTime(description: string, title: string): number {
+function getReadingTime(description: string): number {
 	const descWords = description.split(/\s+/).length;
 	// Estimate: short description (< 20 words) = ~800 word post, longer = more words
 	const estimatedWords = descWords < 20 ? 800 : Math.min(2000, descWords * 50);
@@ -103,7 +103,7 @@ function getReadingTime(description: string, title: string): number {
 									<FormattedDate date={post.data.pubDate} />
 								</span>
 								<span>
-									{getReadingTime(post.data.description, post.data.title)} min read
+									{getReadingTime(post.data.description)} min read
 								</span>
 							</div>
 							<p>{post.data.description}</p>

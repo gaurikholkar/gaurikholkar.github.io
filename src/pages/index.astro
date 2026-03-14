@@ -3,28 +3,6 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { getCollection } from 'astro:content';
-import FormattedDate from '../components/FormattedDate.astro';
-
-// Get all posts, filter out "Paper Notes", and sort by date (newest first)
-const allPosts = (await getCollection('posts'))
-	.filter(post => post.data.description !== 'Paper Notes')
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-// Featured post (most recent)
-const featuredPost = allPosts[0];
-
-// Latest posts (next 4 posts after featured)
-const latestPosts = allPosts.slice(1, 5);
-
-// Calculate reading time (average 200 words per minute)
-// Estimate based on description length - typical blog posts are 800-1500 words
-function getReadingTime(description: string, title: string): number {
-	const descWords = description.split(/\s+/).length;
-	// Estimate: short description (< 20 words) = ~800 word post, longer = more words
-	const estimatedWords = descWords < 20 ? 800 : Math.min(2000, descWords * 50);
-	return Math.max(2, Math.ceil(estimatedWords / 200));
-}
 ---
 
 <!DOCTYPE html>
@@ -423,8 +401,17 @@ function getReadingTime(description: string, title: string): number {
 						<div class="timeline-dot"></div>
 						<div class="timeline-content">
 							<span class="timeline-date">Career Highlight</span>
-							<h3 class="timeline-title">Microsoft AI & Open Source</h3>
-							<p class="timeline-desc">Developed the <strong>LITMUS project</strong> for multilingual NLP. Ranked among top 400 all-time <strong>Rust compiler</strong> contributors.</p>
+							<h3 class="timeline-title">Microsoft AI</h3>
+							<p class="timeline-desc">Developed the <strong>LITMUS project</strong> for multilingual NLP.</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-content">
+							<span class="timeline-date">Career Highlight</span>
+							<h3 class="timeline-title">Open Source</h3>
+							<p class="timeline-desc">Ranked among top 400 all-time <strong>Rust compiler</strong> contributors.</p>
 						</div>
 					</div>
 				</div>
@@ -441,66 +428,11 @@ function getReadingTime(description: string, title: string): number {
 				</a>
 			</div>
 
-			{featuredPost && (
-				<>
-					<div class="featured-section-title">Featured Writing</div>
-					<article class="featured-post">
-						{featuredPost.data.heroImage && (
-							<img 
-								src={featuredPost.data.heroImage} 
-								alt={featuredPost.data.title}
-								class="featured-post-image"
-							/>
-						)}
-						<div class="featured-content">
-							<div class="featured-meta">
-								<span><FormattedDate date={featuredPost.data.pubDate} /></span>
-								<span>&bull;</span>
-								<span>{getReadingTime(featuredPost.data.description, featuredPost.data.title)} min read</span>
-							</div>
-							<h2>
-								<a href={`/posts/${featuredPost.slug}/`}>{featuredPost.data.title}</a>
-							</h2>
-							<p class="featured-desc">{featuredPost.data.description}</p>
-							<a href={`/posts/${featuredPost.slug}/`} class="read-more-btn">Read Article</a>
-						</div>
-					</article>
-				</>
-			)}
-
-			{latestPosts.length > 0 && (
-				<section class="latest-posts content-section">
-					<div class="section-header">
-						<h2>Latest Posts</h2>
-						<a href="/posts" class="view-all">View Archive &rarr;</a>
-					</div>
-					<div class="posts-grid">
-						{latestPosts.map((post) => (
-							<article class="post-card">
-								{post.data.heroImage && (
-									<a href={`/posts/${post.slug}/`} style="display: block;">
-										<img 
-											src={post.data.heroImage} 
-											alt={post.data.title}
-											class="post-card-image"
-										/>
-									</a>
-								)}
-								<div class="post-card-content">
-									<div class="post-card-meta">
-										<span><FormattedDate date={post.data.pubDate} /></span>
-									</div>
-									<h3>
-										<a href={`/posts/${post.slug}/`}>{post.data.title}</a>
-									</h3>
-									<p>{post.data.description}</p>
-									<a href={`/posts/${post.slug}/`} class="post-link">Read more &rarr;</a>
-								</div>
-							</article>
-						))}
-					</div>
-				</section>
-			)}
+			<div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-light); text-align: center;">
+				<p style="font-size: 1.1rem; color: var(--text-secondary);">
+					You can check my blogs out <a href="/posts" style="color: var(--primary); font-weight: 500; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s;">here &rarr;</a>
+				</p>
+			</div>
 
 		</main>
 		<Footer />
