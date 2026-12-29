@@ -1,0 +1,13 @@
+# Gauri Kholkar
+
+> Applied AI/ML Engineer & Systems Builder in the Office of the CTO at Pure Storage (previously Microsoft AI). Focuses on autonomous AI agents, runtime guardrails, AI infrastructure security, and production NLP systems.
+
+## Canonical Pages
+- [Home — Systems Built & Career Highlights](https://gauri-k.com/): Overview of AI systems engineered (`ARGOS`, `ASTRA`, `LITMUS`, and Content Moderation Classifiers), career track record, and open-source work.
+- [Research & Talks](https://gauri-k.com/research/): Applied AI papers (NeurIPS 2025 Spotlight, ACL 2025, COLING 2025, AAAI 2022), Pure Storage engineering articles, and conference talks.
+- [Full Machine-Readable Profile](https://gauri-k.com/llms-full.txt): Complete factual dossier including abstracts, co-authors, systems, and speaking history.
+
+## Profiles
+- [GitHub](https://github.com/gaurikholkar)
+- [LinkedIn](https://www.linkedin.com/in/gaurikholkar)
+- [Pure Storage Engineering Blog](https://blog.purestorage.com/author/gauri-kholkar/)

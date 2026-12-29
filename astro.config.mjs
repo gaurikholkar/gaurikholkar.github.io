@@ -4,8 +4,22 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // Update site to your custom domain
   site: 'https://gauri-k.com',
   base: '/',
-  integrations: [mdx(), sitemap()],
+  redirects: {
+    '/publications': '/research',
+    '/talks': '/research',
+    '/resources': '/',
+    '/posts': '/',
+    '/bookmarks': '/',
+    '/tags': '/',
+  },
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) =>
+        page === 'https://gauri-k.com/' ||
+        page === 'https://gauri-k.com/research/',
+    }),
+  ],
 });
