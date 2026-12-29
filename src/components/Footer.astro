@@ -4,58 +4,47 @@ const today = new Date();
 
 <footer>
 	<div class="footer-content">
-		<div class="footer-year">
-			&copy; {today.getFullYear()} Gauri K.
+		<div class="footer-meta">
+			&copy; {today.getFullYear()} Gauri Kholkar
 		</div>
-		<nav class="footer-social">
-
-			<a href="https://www.linkedin.com/in/gaurikholkar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-				LinkedIn
-			</a>
-			<a href="https://github.com/gaurikholkar" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-				GitHub
-			</a>
-			<a href="/rss.xml" target="_blank" aria-label="RSS Feed">
-				RSS
-			</a>
-		</nav>
+		<div class="footer-links">
+			<a href="https://www.linkedin.com/in/gaurikholkar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			<a href="https://github.com/gaurikholkar" target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="https://blog.purestorage.com/author/gauri-kholkar/" target="_blank" rel="noopener noreferrer">Pure Storage Blog</a>
+		</div>
 	</div>
 </footer>
+
 <style>
 	footer {
-		padding: 2em 0;
-		text-align: center;
-		border-top: 1px solid #e8e8e8;
-		margin-top: 4em;
+		padding: 1.75rem 0 0;
+		border-top: 1px solid var(--border-light);
+		margin-top: 3.5rem;
 	}
 	.footer-content {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		gap: 1em;
-	}
-	.footer-year {
-		color: #666;
-		font-size: 0.9em;
-	}
-	.footer-social {
-		display: flex;
-		gap: 1.5em;
+		justify-content: space-between;
+		gap: 1rem;
 		flex-wrap: wrap;
-		justify-content: center;
 	}
-	.footer-social a {
-		color: #3273dc;
+	.footer-meta {
+		color: var(--text-muted);
+		font-size: 0.85rem;
+	}
+	.footer-links {
+		display: flex;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+	}
+	.footer-links a {
+		color: var(--text-secondary);
 		text-decoration: none;
-		font-size: 0.9em;
+		font-size: 0.85rem;
+		font-weight: 500;
 	}
-	.footer-social a:hover {
+	.footer-links a:hover {
+		color: var(--primary);
 		text-decoration: underline;
-	}
-	@media (min-width: 600px) {
-		.footer-content {
-			flex-direction: row;
-			justify-content: space-between;
-		}
 	}
 </style>

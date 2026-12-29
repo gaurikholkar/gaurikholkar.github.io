@@ -1,0 +1,61 @@
+# Gauri Kholkar — Full Profile
+
+> Gauri Kholkar is an Applied AI/ML Engineer & Scientist in the Office of the CTO at Pure Storage. She builds production AI agents, enterprise guardrails, and cloud/AI security automation systems. Previously, she was an Applied Machine Learning Engineer at Microsoft AI (2020–2024) working on Bing Search content moderation and multilingual NLP.
+
+## Quick Facts
+- **Name:** Gauri Kholkar
+- **Current Role:** Applied AI/ML Engineer & Scientist, Office of the CTO, Pure Storage (2024–Present)
+- **Previous Role:** Applied Machine Learning Engineer, Microsoft AI (2020–2024)
+- **Education:** B.S. in Computer Science, BITS Pilani
+- **Core Areas:** Autonomous AI Agents, Runtime AI Guardrails, Prompt Injection Defense, AI Infrastructure Security, Production NLP, Multilingual AI, Rust Systems
+- **Website:** https://gauri-k.com/
+- **GitHub:** https://github.com/gaurikholkar
+- **LinkedIn:** https://www.linkedin.com/in/gaurikholkar
+- **Pure Storage Blog:** https://blog.purestorage.com/author/gauri-kholkar/
+
+## Systems Built
+1. **ARGOS (Pure Storage, Office of the CTO):** Enterprise AI security and guardrail engine that compiles design artifacts (PRDs, TDDs, code) and operational telemetry into self-updating runtime guardrails and access controls (NeurIPS 2025 Spotlight: https://arxiv.org/abs/2509.23994).
+2. **ASTRA (Pure Storage, Office of the CTO):** AI-assisted least-privilege authentication, authorization, and network policies — reconciling cloud topology, workloads, and telemetry into Terraform policy-as-code (NeurIPS 2026; https://blog.everpuredata.com/purely-technical/beyond-guardrails-why-ai-infrastructure-security-is-hard/).
+3. **LITMUS (Microsoft AI, in collaboration with Microsoft Research):** Includes **LITMUS Predictor** (cross-lingual NLP performance projection without test/training data for reliable, high-performing, and fair multilingual NLP; GitHub: https://github.com/microsoft/Litmus) and **multilingual checklist evaluation** (HumEval 2021: https://aclanthology.org/2021.humeval-1.14/).
+4. **Content Moderation Classifiers (Microsoft AI, 2020–2024):** Production low-latency content moderation and safety pipelines for Bing Search serving millions of queries, with socio-culturally aware LLM evaluation (COLING 2025: https://arxiv.org/abs/2412.13578).
+
+Additional Pure Storage OCTO work includes AI agents for cybersecurity (alert triaging, threat hunting, threat modelling, and kill chain detection).
+
+## Open Source & Systems Engineering
+- **Rust Compiler (`rust-lang/rust`):** Ranked among the top 400 all-time contributors to the Rust compiler.
+
+## Publications
+1. **Policy-as-Prompt: Turning AI Governance Rules into Guardrails for AI Agents**
+   - **Authors:** Gauri Kholkar, Ratinder Ahuja
+   - **Venue:** NeurIPS 2025, 3rd Regulatable ML Workshop (**Spotlight Presentation**)
+   - **URL:** https://arxiv.org/abs/2509.23994
+2. **CAPTURE: Context-Aware Prompt Injection Testing and Robustness Enhancement**
+   - **Authors:** Gauri Kholkar, Ratinder Ahuja
+   - **Venue:** ACL 2025, LLMSEC Workshop
+   - **URL:** https://arxiv.org/abs/2505.12368
+3. **Towards Socio-Culturally Aware Evaluation of Large Language Models for Content Moderation**
+   - **Authors:** Shanu Kumar, Gauri Kholkar, Saish Mendke, Anubhav Sadana, Parag Agrawal, Sandipan Dandapat
+   - **Venue:** COLING 2025
+   - **URL:** https://arxiv.org/abs/2412.13578
+4. **LITMUS Predictor: An AI Assistant for Building Reliable, High-Performing and Fair Multilingual NLP Systems**
+   - **Authors:** Anirudh Srinivasan*, Gauri Kholkar*, Rahul Kejriwal*, Tanuja Ganu, Sandipan Dandapat, Sunayana Sitaram, Balakrishnan Santhanam, Somak Aditya, Kalika Bali, Monojit Choudhury (*Equal contribution)
+   - **Venue:** AAAI 2022
+   - **URL:** https://cdn.aaai.org/ojs/21736/21736-13-25749-1-2-20220628.pdf
+   - **GitHub:** https://github.com/microsoft/Litmus
+
+## Industry Engineering Articles (Pure Storage Blog)
+Author page: https://blog.purestorage.com/author/gauri-kholkar/
+- *Beyond Guardrails: Why AI Infrastructure Security Is Hard* (Sep 2026) — https://blog.everpuredata.com/purely-technical/beyond-guardrails-why-ai-infrastructure-security-is-hard/
+- *From Research to Reality: How Everpure Is Delivering on the Key AI Trends of NeurIPS 2025* (Dec 2025)
+- *Operationalizing AI: 4 Key Insights from the 2025 ACL Conference* (Aug 2025)
+- *Automating Guardrail Security Policy for Better Monitoring and Access Control (ARGOS)* (Jul 2025)
+- *What No One Tells You about Securing AI Apps: Demystifying AI Guardrails* (May 2025)
+
+## Talks & Panels
+- **Mar 2026 — MLCollective (DLCT):** *Policy-as-Prompt: Turning AI Governance Rules into Guardrails for AI Agents* (https://mlcollective.org/dlct/)
+- **Feb 2026 — Cohere Labs Community Talks:** *Context-Aware Prompt Injection Testing and Robustness Enhancement* (https://www.youtube.com/watch?v=-Ug6-aLqhWY&list=PLLalUvky4CLJKDaiWCumhsJpHNDhZeVll&index=10)
+- **Dec 2025 — NeurIPS 2025 Regulatable ML Workshop:** *Policy-as-Prompt* (Spotlight Presentation, San Diego, CA)
+- **2025 — DataHack Summit (Analytics Vidhya):** *Securing Generative AI Applications* (Bengaluru, 15,000+ attendees; https://www.analyticsvidhya.com/datahacksummit-2025/speakers/gauri-kholkar)
+- **2025 — AIDevCon 2025:** *Securing Generative AI Applications* (Bengaluru)
+- **2025 — ACL Birds of a Feather:** *Navigating Challenges in Building LLM Applications*
+- **2024 — GHCI Open Source Summit:** *Panelist: Unlocking LLMs' Potential – Scaling Data Preparation and Visual Understanding* (India, 10,000+ participants)
